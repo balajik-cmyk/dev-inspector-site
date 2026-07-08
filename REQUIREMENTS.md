@@ -5,6 +5,13 @@ The marketing site (`site/`) must stay in sync with this file — whenever a
 new requirement or design guideline is added here, the site's content
 and/or styling should be updated in the same session.
 
+## Branch restriction
+
+All website work (anything under `site/`, this file's site-sync updates,
+the GitHub Pages deploy workflow) must be committed and pushed to the
+**`website` branch only** — never to `main`. `main` is reserved for the
+`@balajik-cmyk/dev-inspector` npm package source.
+
 ## How to use this file
 
 1. When a new requirement (feature or design decision) comes in, add it to
