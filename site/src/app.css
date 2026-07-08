@@ -180,6 +180,9 @@ h3 {
   overflow-x: auto;
   margin: 10px 0;
   text-align: left;
+  box-shadow:
+    0 0 0 1px rgba(232, 230, 225, 0.06),
+    0 0 16px rgba(232, 230, 225, 0.08);
 }
 
 .copy-btn {
