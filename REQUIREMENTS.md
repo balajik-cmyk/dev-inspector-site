@@ -1,24 +1,15 @@
-# dev-inspector — Requirements & Design Guidelines
+# dev-inspector-site — Requirements & Design Guidelines
 
-Single source of truth for product requirements and design decisions.
-The marketing site (`site/`) must stay in sync with this file — whenever a
-new requirement or design guideline is added here, the site's content
-and/or styling should be updated in the same session.
-
-## Branch restriction
-
-All website work (anything under `site/`, this file's site-sync updates,
-the GitHub Pages deploy workflow) must be committed and pushed to the
-**`website` branch only** — never to `main`. `main` is reserved for the
-`@balajik-cmyk/dev-inspector` npm package source.
+Single source of truth for this site's design decisions. Whenever a new
+design guideline or content requirement comes in, it should be logged here
+and the site updated to match in the same session.
 
 ## How to use this file
 
 1. When a new requirement (feature or design decision) comes in, add it to
    the relevant section below with a date.
 2. Update the site (`site/src/App.tsx`, `site/src/app.css`) to reflect it.
-3. If it's a library feature, also update `CHANGELOG.md` and `README.md`.
-4. Commit both the requirement log and the site change together.
+3. Commit both the requirement log and the site change together.
 
 ## Design guidelines
 
@@ -45,24 +36,19 @@ the GitHub Pages deploy workflow) must be committed and pushed to the
   Changelog. No placeholder sections (no Tools/API/Schema) until those
   actually exist in the library.
 
-## Feature requirements log
+## History
 
-### 0.2.0 (2026-07-08)
-- Fix: styles are now auto-injected at runtime (previously only worked via
-  raw `src/` Vite imports) — zero-config styling in any bundler.
-- Change: FAB launcher icon switched from crosshair to `</>` code-brackets.
-- Publish: moved distribution to the public npm registry (no token/registry
-  setup required to install).
+- 2026-07-08: site moved out of the `dev-inspector` library repo into its
+  own repo (`dev-inspector-site`) to keep the library repo focused on the
+  npm package only. Previously lived on the `website` branch of
+  `dev-inspector`.
 
-### 0.1.0
-- Initial release: computed CSS inspector, Figma-style spacing measurement,
-  and annotations with markdown export.
-
-## Marketing site
+## Hosting
 
 - Hosted on GitHub Pages via `.github/workflows/deploy-site.yml`, built from
-  the `website` branch, served at
-  `https://balajik-cmyk.github.io/dev-inspector/`.
+  `main`, served at `https://balajik-cmyk.github.io/dev-inspector-site/`.
 - Any asset referenced in `site/src/App.tsx` must use
   `import.meta.env.BASE_URL` (not an absolute `/path`) since the site is
-  served from a `/dev-inspector/` subpath.
+  served from a `/dev-inspector-site/` subpath.
+- Content mirrors the `dev-inspector` library's README/CHANGELOG — see
+  https://github.com/balajik-cmyk/dev-inspector for the library source.
