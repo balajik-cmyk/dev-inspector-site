@@ -74,7 +74,7 @@ export default function App() {
 
           <div className="preview-frame">
             <img
-              src="/preview.png"
+              src={`${import.meta.env.BASE_URL}preview.png`}
               alt="DevInspector widget in use"
               className="preview-image"
               onError={(e: SyntheticEvent<HTMLImageElement>) => {
