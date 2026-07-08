@@ -2,6 +2,8 @@
 
 Drop-in React dev inspector — computed CSS, Figma-style spacing measurement, and Agentation-style annotations with markdown export.
 
+**Docs:** https://balajik-cmyk.github.io/dev-inspector/
+
 ## Install
 
 ```bash
