@@ -1,34 +1,46 @@
 {
   "name": "@balajik-cmyk/dev-inspector",
-  "version": "0.1.0",
-  "description": "Drop-in React dev inspector — CSS inspection, Figma spacing, and Agentation-style annotations",
+  "version": "0.2.0",
+  "description": "Visual CSS inspector and AI-agent annotations for React apps",
   "license": "MIT",
+  "type": "module",
   "repository": {
     "type": "git",
     "url": "https://github.com/balajik-cmyk/dev-inspector.git"
   },
-  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./styles.css": "./dist/styles.css"
+  },
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
-    },
-    "./styles.css": "./dist/index.css"
-  },
-  "files": ["dist"],
+  "files": ["dist", "README.md", "LICENSE"],
   "scripts": {
-    "build": "tsup",
+    "build": "tsup && cp dist/index.css dist/styles.css",
     "dev": "tsup --watch",
     "test": "vitest run",
+    "test:watch": "vitest",
+    "site:dev": "npm --prefix site run dev",
+    "site:build": "npm --prefix site run build",
+    "site:preview": "npm --prefix site run preview",
     "prepublishOnly": "npm run build && npm test"
   },
   "peerDependencies": {
-    "react": ">=18",
-    "react-dom": ">=18"
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
   },
   "devDependencies": {
     "@types/react": "^18.3.0",
@@ -37,18 +49,7 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "tsup": "^8.4.0",
-    "typescript": "^5.7.0",
-    "vitest": "^3.0.0"
-  },
-  "keywords": [
-    "react",
-    "devtools",
-    "inspector",
-    "css",
-    "design",
-    "annotation"
-  ],
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.4"
   }
 }
