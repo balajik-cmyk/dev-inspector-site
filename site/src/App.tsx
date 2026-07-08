@@ -64,7 +64,7 @@ export default function App() {
       <main className="content">
        <div className="content-inner">
         <section id="overview" className="section hero">
-          <h1>Visual feedback. For your React app.</h1>
+          <h1>Inspect. For your React app.</h1>
           <p className="subhead">
             Drop-in inspector for computed CSS, Figma-style spacing
             measurement, and structured annotations you can hand straight to
